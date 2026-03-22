@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+
+<style>
+    body {
+        background-color: #001a00;
+        color: #00ff00;
+        font-family: monospace;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    #text {
+        white-space: pre-wrap;
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 10px;
+        background: #00ff00;
+        margin-left: 5px;
+        animation: blink 1s infinite;
+    }
+
+    .fail {
+        color: red;
+        text-shadow: 0 0 10px red, 0 0 20px red;
+        animation: blinkFast 0.4s infinite;
+    }
+
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+
+    @keyframes blinkFast {
+        50% { opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h3>Initializing system...</h3>
+<div id="text"></div><span class="cursor"></span>
+
+<script>
+const lines = [
+    "Connecting to server...              100% Succeed",
+    "Bypassing security...                100% Succeed",
+    "Accessing database...                100% Succeed",
+
+    "<span class='fail'>FAIL... SYSTEM ERROR</span>",
+    "<span class='fail'>FAIL... DATA CORRUPTED</span>",
+
+    "Attempting recovery...",
+    "Recovery successful.",
+    "Downloading user data...",
+    "Access granted.",
+    "System hacked successfully.",
+];
+
+let i = 0;
+let j = 0;
+const speed = 20;
+const textEl = document.getElementById("text");
+
+function typeEffect() {
+
+    // Nếu là dòng có HTML (fail) → in luôn
+    if (lines[i].includes("<span")) {
+        textEl.innerHTML += lines[i] + "\n";
+        i++;
+        j = 0;
+        window.scrollTo(0, document.body.scrollHeight);
+        setTimeout(typeEffect, 400);
+        return;
+    }
+
+    if (i < lines.length) {
+        if (j < lines[i].length) {
+            textEl.innerHTML += lines[i][j];
+            j++;
+            setTimeout(typeEffect, speed);
+        } else {
+            textEl.innerHTML += "\n";
+            i++;
+            j = 0;
+            window.scrollTo(0, document.body.scrollHeight);
+            setTimeout(typeEffect, 200);
+        }
+    }
+}
+
+typeEffect();
+</script>
+
+</body>
+</html>
